@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-maroon: #6D1F2A;
+    --brand-maroon-dark: #4A131C;
+    --brand-maroon-light: #852634;
+    --brand-gold: #C8A96A;
+    --brand-gold-light: #DEC28C;
+    --brand-gold-dark: #A98948;
+    --brand-ivory: #F8F5F0;
+    --brand-sandstone: #F3EFE6;
+    --brand-sandstone-dark: #EAE1D2;
+    --brand-charcoal: #1C1C1C;
+  }
+
+  html {
+    font-family: 'Montserrat', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F8F5F0;
+    color: #1C1C1C;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-serif-luxury {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  /* Heritage subtle paper grain overlay */
+  body {
+    background-color: #F8F5F0;
+    background-image: radial-gradient(#C8A96A 0.45px, transparent 0.45px), radial-gradient(#6D1F2A 0.45px, #F8F5F0 0.45px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+    background-attachment: fixed;
+  }
+}
+
+/* Luxury Utilities */
+@utility font-luxury {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+@utility font-body {
+  font-family: 'Montserrat', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@utility bg-maroon {
+  background-color: #6D1F2A;
+}
+
+@utility text-maroon {
+  color: #6D1F2A;
+}
+
+@utility border-maroon {
+  border-color: #6D1F2A;
+}
+
+@utility bg-gold {
+  background-color: #C8A96A;
+}
+
+@utility text-gold {
+  color: #C8A96A;
+}
+
+@utility border-gold {
+  border-color: #C8A96A;
+}
+
+@utility bg-ivory {
+  background-color: #F8F5F0;
+}
+
+@utility text-charcoal {
+  color: #1C1C1C;
+}
+
+/* Cinematic slow camera movement for royal palace hero */
+@keyframes cinematicPalacePan {
+  0% {
+    transform: scale(1) translate(0%, 0%);
+  }
+  50% {
+    transform: scale(1.08) translate(-1.2%, -0.8%);
+  }
+  100% {
+    transform: scale(1) translate(0%, 0%);
+  }
+}
+
+.animate-cinematic-pan {
+  animation: cinematicPalacePan 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Jharokha arch shaped clip-path for architectural luxury cards */
+.jharokha-arch {
+  border-radius: 40px 40px 12px 12px;
+}
+
+/* Shimmer animation for antique gold highlights */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gold-gradient-text {
+  background: linear-gradient(90deg, #C8A96A 0%, #FFF3D6 40%, #C8A96A 70%, #DEC28C 100%);
+  background-size: 250% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: goldShimmer 7s ease-in-out infinite;
+}
+
+/* Antique gold hairline border */
+.border-gold-hairline {
+  border: 1px solid rgba(200, 169, 106, 0.35);
+}
+
+.border-gold-solid {
+  border: 1px solid #C8A96A;
+}
+
+/* Safe area padding for mobile bottom bar */
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 2px solid #C8A96A;
+  outline-offset: 3px;
+}
